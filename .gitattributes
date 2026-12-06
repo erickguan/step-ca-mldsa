@@ -1,0 +1,2 @@
+# Unified diffs intentionally contain context prefixes before Go tabs and blanks.
+*.patch -whitespace
