@@ -1,0 +1,43 @@
+--- a/authority/tls.go
++++ b/authority/tls.go
+@@ -888,7 +888,7 @@
+ 	}
+ 
+ 	// Generate default key.
+-	priv, err := keyutil.GenerateDefaultKey()
++	priv, err := keyutil.GenerateKey("ML-DSA-87", "", 0)
+ 	if err != nil {
+ 		return fatal(err)
+ 	}
+@@ -923,7 +923,7 @@
+ 	// Get x509 certificate template, set validity and sign it.
+ 	now := time.Now()
+ 	certTpl := template.GetCertificate()
+-	certTpl.NotBefore = now.Add(-1 * time.Minute)
++	certTpl.NotBefore = now
+ 	certTpl.NotAfter = now.Add(24 * time.Hour)
+ 
+ 	// Policy and constraints require this fields to be set. At this moment they
+--- a/authority/provisioner/sign_options.go
++++ b/authority/provisioner/sign_options.go
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"context"
++	"crypto/mldsa"
+ 	"crypto/rsa"
+ 	"crypto/sha256"
+ 	"crypto/subtle"
+@@ -92,7 +93,11 @@
+ 
+ // Valid checks that certificate request common name matches the one configured.
+ func (v defaultPublicKeyValidator) Valid(req *x509.CertificateRequest) error {
+-	return newPublicKeyMinimumLengthValidator(8 * keyutil.MinRSAKeyBytes).Valid(req)
++	key, ok := req.PublicKey.(*mldsa.PublicKey)
++	if !ok || key.Parameters() != mldsa.MLDSA87() {
++		return errs.BadRequest("this image requires ML-DSA-87 leaf keys")
++	}
++	return nil
+ }
+ 
+ // publicKeyMinimumLengthValidator validates the length (in bits) of the public key
