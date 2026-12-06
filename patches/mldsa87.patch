@@ -28,7 +28,15 @@
  	"crypto/rsa"
  	"crypto/sha256"
  	"crypto/subtle"
-@@ -92,7 +93,11 @@
+@@ -15,7 +16,6 @@
+ 	"slices"
+ 	"time"
+ 
+-	"go.step.sm/crypto/keyutil"
+ 	"go.step.sm/crypto/x509util"
+ 
+ 	"github.com/smallstep/certificates/authority/policy"
+@@ -92,7 +92,11 @@
  
  // Valid checks that certificate request common name matches the one configured.
  func (v defaultPublicKeyValidator) Valid(req *x509.CertificateRequest) error {
