@@ -10,7 +10,7 @@ RUN test "${#UPSTREAM_SHA}" = 40 && \
       "https://codeload.github.com/smallstep/certificates/tar.gz/$UPSTREAM_SHA" \
       --output /tmp/source.tar.gz && \
     tar --extract --gzip --file /tmp/source.tar.gz --strip-components=1 && \
-    rm --force /tmp/source.tar.gz
+    rm /tmp/source.tar.gz
 COPY patches/ /patches/
 RUN patch --strip=1 --fuzz=0 --input=/patches/mldsa87.patch
 RUN go mod download && \
